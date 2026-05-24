@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cake Project y Más – Pasteles Artesanales</title>
+<meta name="description" content="Pasteles artesanales hechos con amor. Cake Project y Más.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     🎨 GUÍA DE IMÁGENES — Cómo cambiar cualquier imagen:
+     Busca el comentario "📸 IMAGEN:" en el código y reemplaza
+     la URL de Unsplash por tu propia URL o ruta de imagen.
+     Ejemplo: src="TU_IMAGEN.jpg"
+     ============================================================ -->
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* ─── PALETA PRINCIPAL ─── */
+  --fuchsia:#FF0080;
+  --fuchsia-dark:#C0005F;
+  --fuchsia-glow:rgba(255,0,128,.35);
+  --purple:#8B00FF;
+  --purple-dark:#5800A8;
+  --purple-mid:#A855F7;
+  --magenta:#D946EF;
+  /* ─── FONDOS ─── */
+  --bg-light:#FDF4FF;
+  --bg-white:#FFFFFF;
+  --bg-dark:#0D001A;
+  --bg-dark2:#1A0035;
+  /* ─── TEXTO ─── */
+  --text-dark:#18002E;
+  --text-mid:#6B21A8;
+  --text-muted:#9D71C4;
+  /* ─── ACENTO ─── */
+  --gold:#FFCC00;
+  --gold-dark:#CC9900;
+  /* ─── DEGRADADOS ─── */
+  --grad-main:linear-gradient(135deg,#FF0080 0%,#D946EF 40%,#8B00FF 100%);
+  --grad-soft:linear-gradient(135deg,#FF80BF 0%,#E879F9 50%,#A855F7 100%);
+  --grad-dark:linear-gradient(135deg,#5800A8 0%,#FF0080 100%);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg-light);color:var(--text-dark);overflow-x:hidden;cursor:none}
+
+/* ── CURSOR ── */
+#dot{position:fixed;width:8px;height:8px;background:var(--fuchsia);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#ring{position:fixed;width:32px;height:32px;border:2px solid var(--fuchsia);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s;opacity:.6}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--bg-dark);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.2rem;transition:opacity .7s,visibility .7s}
+#loader.out{opacity:0;visibility:hidden}
+.ld-logo{font-family:'Playfair Display',serif;font-size:2.2rem;color:#fff;opacity:0;animation:fadeUp .6s .2s forwards}
+.ld-bar{width:160px;height:2px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+.ld-fill{width:0;height:100%;background:var(--grad-main);animation:ldFill 1.6s ease-out forwards}
+@keyframes ldFill{to{width:100%}}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1.4rem 5%;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+nav.scrolled{background:rgba(253,244,255,.95);box-shadow:0 4px 30px rgba(139,0,255,.12);padding:1rem 5%;backdrop-filter:blur(14px)}
+.n-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.5rem;transition:color .3s}
+nav.scrolled .n-logo{color:var(--purple-dark)}
+.n-logo svg{width:26px;height:26px;fill:currentColor}
+.n-links{display:flex;gap:2rem;list-style:none}
+.n-links a{font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.88);text-decoration:none;transition:color .25s;position:relative}
+nav.scrolled .n-links a{color:var(--text-muted)}
+.n-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--grad-main);transition:width .3s;border-radius:2px}
+.n-links a:hover{color:var(--fuchsia)}
+.n-links a:hover::after{width:100%}
+.n-cta{background:var(--grad-main)!important;color:#fff!important;padding:.5rem 1.4rem;border-radius:50px;box-shadow:0 4px 18px var(--fuchsia-glow);transition:transform .25s,box-shadow .25s!important}
+.n-cta:hover{transform:translateY(-2px)!important;box-shadow:0 8px 28px var(--fuchsia-glow)!important}
+.n-cta::after{display:none!important}
+.hb{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px}
+.hb span{width:22px;height:2px;background:#fff;transition:.3s;display:block}
+nav.scrolled .hb span{background:var(--purple-dark)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center}
+/* 📸 IMAGEN: hero background — reemplaza la URL abajo */
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=1600&q=85');
+  background-size:cover;background-position:center;
+  filter:brightness(.35) saturate(1.2);
+  transition:transform 8s ease-out;
+}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(130deg,rgba(88,0,168,.7) 0%,rgba(255,0,128,.45) 55%,rgba(13,0,26,.6) 100%)}
+.hero-content{position:relative;z-index:2;padding:0 8%;max-width:720px}
+.h-eyebrow{display:flex;align-items:center;gap:.7rem;margin-bottom:1.6rem;opacity:0;animation:fadeUp .8s .3s forwards}
+.h-line{width:36px;height:2px;background:var(--gold);border-radius:2px}
+.h-eyebrow span{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,7.5vw,6.2rem);font-weight:700;color:#fff;line-height:1.07;margin-bottom:1.6rem;opacity:0;animation:fadeUp .9s .5s forwards}
+.hero h1 em{font-style:italic;background:var(--grad-soft);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:1.05rem;font-weight:300;line-height:1.9;color:rgba(255,255,255,.8);max-width:500px;margin-bottom:2.8rem;opacity:0;animation:fadeUp .9s .7s forwards}
+.hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .9s forwards}
+.btn-main{background:var(--grad-main);color:#fff;padding:.95rem 2.5rem;border-radius:50px;font-size:.9rem;font-weight:600;letter-spacing:.04em;text-decoration:none;box-shadow:0 6px 28px var(--fuchsia-glow);transition:transform .25s,box-shadow .25s}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 12px 40px var(--fuchsia-glow)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff;padding:.95rem 2.5rem;border-radius:50px;font-size:.9rem;font-weight:500;text-decoration:none;transition:background .25s,transform .25s}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+/* ─ Hero floating badge ─ */
+.hero-badge{position:absolute;right:8%;bottom:10%;z-index:3;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px);border-radius:16px;padding:1.2rem 1.6rem;opacity:0;animation:fadeIn 1s 1.3s forwards}
+.hb-stars{color:var(--gold);font-size:1rem;letter-spacing:2px;margin-bottom:.4rem}
+.hb-text{color:#fff;font-size:.8rem;font-weight:500}
+.hb-sub{color:rgba(255,255,255,.6);font-size:.72rem;margin-top:.2rem}
+/* ─ Scroll indicator ─ */
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;opacity:0;animation:fadeIn 1s 1.6s forwards}
+.hero-scroll span{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.scroll-dot{width:6px;height:30px;border:1.5px solid rgba(255,255,255,.3);border-radius:10px;position:relative;overflow:hidden}
+.scroll-dot::after{content:'';position:absolute;top:4px;left:50%;width:3px;height:3px;background:#fff;border-radius:50%;transform:translateX(-50%);animation:scrollDot 1.8s ease-in-out infinite}
+@keyframes scrollDot{0%,100%{top:4px;opacity:1}70%{top:18px;opacity:.3}}
+
+/* ── SECTIONS ── */
+section{padding:6rem 8%}
+.s-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--fuchsia);font-weight:700;margin-bottom:1rem}
+.s-tag::before{content:'';width:18px;height:2px;background:var(--fuchsia);border-radius:2px}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4.5vw,3.5rem);font-weight:700;line-height:1.15;color:var(--text-dark)}
+.s-title em{font-style:italic;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.s-sub{margin-top:1rem;font-size:.98rem;line-height:1.85;color:var(--text-muted);max-width:500px}
+
+/* ── REVEAL ── */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
+.rev-l{opacity:0;transform:translateX(-36px);transition:opacity .65s,transform .65s}
+.rev-r{opacity:0;transform:translateX(36px);transition:opacity .65s,transform .65s}
+.rev.on,.rev-l.on,.rev-r.on{opacity:1;transform:none}
+
+/* ── ABOUT ── */
+.about{background:#fff;overflow:hidden}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-imgs{position:relative;height:540px}
+/* 📸 IMAGEN: foto principal equipo/cocina — reemplaza la URL abajo */
+.ab-main{
+  position:absolute;right:0;top:0;width:73%;height:88%;
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(139,0,255,.18);
+}
+.ab-main img{width:100%;height:100%;object-fit:cover}
+/* 📸 IMAGEN: foto secundaria producto — reemplaza la URL abajo */
+.ab-sec{
+  position:absolute;left:0;bottom:0;width:50%;height:46%;
+  border-radius:14px;overflow:hidden;
+  border:5px solid #fff;
+  box-shadow:0 16px 40px rgba(139,0,255,.2);
+}
+.ab-sec img{width:100%;height:100%;object-fit:cover}
+.ab-pill{
+  position:absolute;top:-12px;left:44%;
+  background:var(--grad-main);color:#fff;
+  padding:.7rem 1.3rem;border-radius:50px;font-size:.82rem;font-weight:600;
+  box-shadow:0 8px 24px var(--fuchsia-glow);
+  white-space:nowrap;
+}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.8rem}
+.s-card{background:var(--bg-light);border-radius:14px;padding:1.4rem;border:1px solid rgba(139,0,255,.1);transition:transform .3s,box-shadow .3s;cursor:default}
+.s-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(139,0,255,.1)}
+.s-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.s-lbl{font-size:.78rem;color:var(--text-muted);margin-top:.25rem;font-weight:500;letter-spacing:.04em}
+
+/* ── SPECIALTIES ── */
+.specs{background:var(--bg-light)}
+.specs-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem}
+.specs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:2rem}
+.sp-card{background:#fff;border-radius:22px;overflow:hidden;transition:transform .35s,box-shadow .35s;box-shadow:0 4px 24px rgba(139,0,255,.07);position:relative}
+.sp-card:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(255,0,128,.18)}
+.sp-img{height:230px;overflow:hidden;position:relative}
+/* 📸 IMAGEN: foto de cada especialidad — busca "sp-img" y cambia el src */
+.sp-img img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.sp-card:hover .sp-img img{transform:scale(1.08)}
+.sp-badge{position:absolute;top:1rem;right:1rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .9rem;border-radius:50px;font-weight:700}
+.badge-hot{background:var(--fuchsia);color:#fff}
+.badge-new{background:var(--gold);color:var(--text-dark)}
+.sp-body{padding:1.5rem 1.8rem 2rem}
+.sp-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--text-dark);margin-bottom:.5rem}
+.sp-body p{font-size:.87rem;line-height:1.75;color:var(--text-muted)}
+.sp-foot{display:flex;align-items:center;justify-content:space-between;margin-top:1.2rem}
+.sp-tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.sp-tag{font-size:.68rem;padding:.22rem .65rem;border-radius:50px;background:#F3E8FF;color:var(--purple-dark);font-weight:600}
+.sp-icon{width:36px;height:36px;border-radius:50%;background:var(--bg-light);display:flex;align-items:center;justify-content:center;transition:background .3s}
+.sp-card:hover .sp-icon{background:var(--grad-main)}
+.sp-icon svg{width:16px;height:16px;fill:var(--purple);transition:fill .3s}
+.sp-card:hover .sp-icon svg{fill:#fff}
+
+/* ── FEATURES STRIP ── */
+.features{background:var(--grad-main);padding:3.5rem 8%}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem}
+.f-item{display:flex;align-items:flex-start;gap:1rem;color:#fff}
+.f-ico{width:48px;height:48px;background:rgba(255,255,255,.15);border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.f-ico svg{width:22px;height:22px;fill:#fff}
+.f-item h4{font-size:.95rem;font-weight:600;margin-bottom:.25rem}
+.f-item p{font-size:.8rem;line-height:1.6;opacity:.8}
+
+/* ── PROCESS ── */
+.process{background:#fff}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:3.5rem;position:relative}
+.process-grid::before{content:'';position:absolute;top:28px;left:12%;width:76%;height:2px;background:linear-gradient(to right,var(--fuchsia),var(--purple));opacity:.2;z-index:0}
+.p-step{text-align:center;padding:2rem 1.5rem;position:relative;z-index:1}
+.p-num{width:54px;height:54px;margin:0 auto 1.4rem;background:var(--grad-main);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;box-shadow:0 8px 24px var(--fuchsia-glow)}
+.p-ico{font-size:1.6rem;margin-bottom:1rem}
+.p-step h4{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text-dark);margin-bottom:.6rem}
+.p-step p{font-size:.84rem;line-height:1.75;color:var(--text-muted)}
+
+/* ── GALLERY ── */
+.gallery{background:var(--bg-light)}
+.g-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:260px 260px;
+  gap:1rem;margin-top:3rem;
+}
+.g-cell{border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in}
+.g-cell:first-child{grid-row:span 2;grid-column:span 1}
+.g-cell:nth-child(4){grid-column:span 2}
+/* 📸 IMAGEN: fotos de galería — cambia el src de cada .g-cell img */
+.g-cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s}
+.g-cell:hover img{transform:scale(1.07)}
+.g-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(88,0,168,.85),rgba(255,0,128,.2),transparent);opacity:0;transition:opacity .35s;display:flex;align-items:flex-end;padding:1.2rem 1.4rem}
+.g-over p{color:#fff;font-size:.88rem;font-weight:600;letter-spacing:.04em;transform:translateY(6px);transition:transform .35s}
+.g-cell:hover .g-over{opacity:1}
+.g-cell:hover .g-over p{transform:none}
+.g-foot{text-align:center;margin-top:2.5rem}
+.ig-cta{
+  display:inline-flex;align-items:center;gap:.8rem;
+  background:var(--grad-main);color:#fff;
+  padding:1rem 2.5rem;border-radius:50px;text-decoration:none;
+  font-weight:600;font-size:.9rem;letter-spacing:.04em;
+  box-shadow:0 6px 28px var(--fuchsia-glow);
+  transition:transform .25s,box-shadow .25s;
+}
+.ig-cta:hover{transform:translateY(-3px);box-shadow:0 12px 38px var(--fuchsia-glow)}
+.ig-cta svg{width:20px;height:20px;fill:#fff}
+
+/* ── TESTIMONIALS ── */
+.testi{background:var(--bg-dark);position:relative;overflow:hidden}
+.testi::before{content:'';position:absolute;top:-160px;right:-160px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,0,128,.12),transparent 70%);pointer-events:none}
+.testi::after{content:'';position:absolute;bottom:-120px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(139,0,255,.1),transparent 70%);pointer-events:none}
+.testi .s-title{color:#fff}
+.testi .s-tag{color:var(--gold)}
+.testi .s-tag::before{background:var(--gold)}
+.testi .s-sub{color:rgba(255,255,255,.55)}
+.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3.5rem}
+.t-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:2rem;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s}
+.t-card:hover{transform:translateY(-6px);border-color:rgba(255,0,128,.3)}
+.t-stars{display:flex;gap:.25rem;margin-bottom:1.2rem}
+.t-stars svg{width:16px;height:16px;fill:var(--gold)}
+.t-quote{font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;font-weight:400;line-height:1.75;color:rgba(255,255,255,.88);margin-bottom:1.5rem}
+.t-author{display:flex;align-items:center;gap:.9rem}
+.t-av{width:42px;height:42px;border-radius:50%;background:var(--grad-main);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:#fff;flex-shrink:0}
+.t-name{font-size:.9rem;font-weight:600;color:#fff}
+.t-loc{font-size:.75rem;color:rgba(255,255,255,.45);margin-top:.15rem}
+
+/* ── CONTACT ── */
+.contact{background:var(--bg-light)}
+.c-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:5rem;align-items:start}
+.c-items{margin-top:2.5rem;display:flex;flex-direction:column;gap:1.4rem}
+.c-item{display:flex;align-items:center;gap:1.1rem}
+.c-ico{width:50px;height:50px;border-radius:14px;background:var(--grad-main);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 20px var(--fuchsia-glow)}
+.c-ico svg{width:22px;height:22px;fill:#fff}
+.c-lbl{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);font-weight:600;margin-bottom:.25rem}
+.c-val{font-size:.95rem;color:var(--text-dark);font-weight:500;text-decoration:none;transition:color .2s}
+.c-val:hover{color:var(--fuchsia)}
+/* ─ Form ─ */
+.c-form{background:#fff;border-radius:24px;padding:2.6rem;box-shadow:0 8px 50px rgba(139,0,255,.1)}
+.c-form h3{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--text-dark);margin-bottom:.4rem}
+.c-form .sub{font-size:.87rem;color:var(--text-muted);margin-bottom:2rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);font-weight:600;margin-bottom:.45rem}
+.fg input,.fg select,.fg textarea{
+  width:100%;padding:.85rem 1.1rem;border:1.5px solid rgba(139,0,255,.15);
+  border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.92rem;
+  color:var(--text-dark);background:var(--bg-light);
+  outline:none;transition:border-color .25s,box-shadow .25s;resize:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--fuchsia);box-shadow:0 0 0 3px rgba(255,0,128,.08)}
+.fg textarea{height:108px}
+.btn-send{width:100%;padding:1rem;background:var(--grad-main);color:#fff;border:none;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;letter-spacing:.05em;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 24px var(--fuchsia-glow)}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 12px 36px var(--fuchsia-glow)}
+.f-success{display:none;text-align:center;padding:2rem}
+.f-success .big{font-size:3rem;margin-bottom:.8rem}
+.f-success p{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--purple-dark)}
+.f-success small{display:block;font-size:.88rem;color:var(--text-muted);margin-top:.6rem}
+
+/* ── MAP ── */
+.map-wrap{background:#fff;padding:0}
+.map-wrap iframe{width:100%;height:420px;display:block;border:none}
+
+/* ── FOOTER ── */
+footer{background:var(--bg-dark2);padding:4rem 8% 2rem}
+.ft-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.ft-logo{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:#fff;display:block;margin-bottom:.8rem}
+.ft-about{font-size:.87rem;line-height:1.75;color:rgba(255,255,255,.55);max-width:280px}
+.ft-socials{display:flex;gap:.8rem;margin-top:1.6rem}
+.ft-soc{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s,transform .25s}
+.ft-soc:hover{background:var(--fuchsia);transform:translateY(-3px);border-color:var(--fuchsia)}
+.ft-soc svg{width:16px;height:16px;fill:rgba(255,255,255,.7)}
+.ft-soc:hover svg{fill:#fff}
+.ft-col h4{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--magenta);font-weight:700;margin-bottom:1.2rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.65rem}
+.ft-col a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.87rem;transition:color .2s}
+.ft-col a:hover{color:#fff}
+.ft-bottom{padding-top:1.6rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.78rem;color:rgba(255,255,255,.3)}
+
+/* ── WA FLOAT ── */
+.wa{position:fixed;bottom:2rem;right:2rem;z-index:900;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.45);text-decoration:none;transition:transform .3s,box-shadow .3s;animation:waPulse 2.5s ease-in-out infinite}
+.wa:hover{transform:scale(1.1);box-shadow:0 10px 36px rgba(37,211,102,.6);animation:none}
+.wa svg{width:28px;height:28px;fill:#fff}
+.wa-tip{position:absolute;right:110%;white-space:nowrap;background:var(--bg-dark2);color:#fff;font-size:.75rem;padding:.4rem .85rem;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.wa:hover .wa-tip{opacity:1}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.45)}50%{box-shadow:0 6px 40px rgba(37,211,102,.7)}}
+
+/* ── CONFETTI ── */
+.cp{position:fixed;pointer-events:none;z-index:9990;border-radius:2px;opacity:0}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp{to{opacity:1;transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes floatAnim{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .about-grid,.c-grid,.ft-grid{grid-template-columns:1fr}
+  .about-imgs{height:360px}
+  .g-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .g-cell:first-child,.g-cell:nth-child(4){grid-row:auto;grid-column:auto}
+  .f-row{grid-template-columns:1fr}
+  .hero-badge{display:none}
+  nav{padding:.9rem 5%}
+  .n-links{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(13,0,26,.97);flex-direction:column;justify-content:center;align-items:center;gap:2.5rem}
+  .n-links.open{display:flex}
+  .n-links a{font-size:1.3rem;color:rgba(255,255,255,.9)!important}
+  .hb{display:flex}
+  .process-grid::before{display:none}
+}
+@media(max-width:600px){
+  section{padding:4rem 6%}
+  .g-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║        LOADER               ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<div id="loader">
+  <div class="ld-logo">Cake Project ✦</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div id="dot"></div><div id="ring"></div>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║     BOTÓN WHATSAPP FIJO     ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<a href="https://wa.me/18295421516" target="_blank" class="wa" aria-label="WhatsApp">
+  <div class="wa-tip">¡Escríbenos!</div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ╔══════════════════════════════╗ -->
+<!-- ║         NAVEGACIÓN          ║ -->
+<!-- ╚══════════════════════════════╝ -->
+<nav id="nav">
+  <a href="#inicio" class="n-logo">
+    <!-- Cake icon SVG -->
+    <svg viewBox="0 0 24 24"><path d="M12 6c-.55 0-1-.45-1-1V3c0-.55.45-1 1-1s1 .45 1 1v2c0 .55-.45 1-1 1zm4.24-1.76c-.39-.39-1.02-.39-1.41 0L13.42 5.65c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.41-1.41c.39-.39.39-1.02 0-1.41zm-8.48 0c-.39.39-.39 1.02 0 1.41l1.41 1.41c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L8.17 4.24c-.39-.39-1.02-.39-1.41 0zM20 10H4c-1.1 0-2 .9-2 2v1c0 .55.45 1 1 1h.28l.72 7h16l.72-7H21c.55 0 1-.45 1-1v-1c0-1.1-.9-2-2-2z"/></svg>
+    Cake Project
+  </a>
+  <ul class="n-links" id="nl">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#contacto" class="n-cta">Ordenar</a></li>
+  </ul>
+  <button class="hb" id="hb" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                     HERO                            ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<section class="hero" id="inicio">
+  <!-- 📸 IMAGEN: Fondo del Hero — cambia la URL en el CSS (.hero-bg → background-image) -->
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="h-eyebrow">
+      <div class="h-line"></div>
+      <span>Pasteles Artesanales · República Dominicana</span>
+    </div>
+    <h1>El arte de<br><em>endulzar</em> tu vida</h1>
+    <p class="hero-desc">Creamos pasteles únicos con ingredientes de primera calidad, hechos con amor y dedicación para cada ocasión especial en tu vida.</p>
+    <div class="hero-btns">
+      <a href="#especialidades" class="btn-main">Ver Especialidades</a>
+      <a href="#contacto" class="btn-ghost">Hacer un Pedido</a>
+    </div>
+  </div>
+
+  <!-- Badge flotante -->
+  <div class="hero-badge">
+    <div class="hb-stars">★★★★★</div>
+    <div class="hb-text">+500 Clientes Satisfechos</div>
+    <div class="hb-sub">Santo Domingo, RD</div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Explorar</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║               FRANJA DE CARACTERÍSTICAS             ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="features">
+  <div class="f-grid">
+    <div class="f-item rev">
+      <div class="f-ico">
+        <!-- Icono corazón -->
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <div>
+        <h4>Hecho con Amor</h4>
+        <p>Cada pastel es una obra única preparada con dedicación total.</p>
+      </div>
+    </div>
+    <div class="f-item rev" style="transition-delay:.1s">
+      <div class="f-ico">
+        <!-- Icono ingredientes / estrella -->
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </div>
+      <div>
+        <h4>Ingredientes Premium</h4>
+        <p>Solo usamos los mejores insumos importados y locales frescos.</p>
+      </div>
+    </div>
+    <div class="f-item rev" style="transition-delay:.2s">
+      <div class="f-ico">
+        <!-- Icono personalización -->
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+      </div>
+      <div>
+        <h4>100% Personalizado</h4>
+        <p>Tu visión hecha realidad — diseños únicos para cada ocasión.</p>
+      </div>
+    </div>
+    <div class="f-item rev" style="transition-delay:.3s">
+      <div class="f-ico">
+        <!-- Icono entrega -->
+        <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      </div>
+      <div>
+        <h4>Entrega a Domicilio</h4>
+        <p>Llevamos tu pedido fresco y hermoso directamente a tu puerta.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                   NOSOTROS                          ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<section class="about" id="nosotros">
+  <div class="about-grid">
+    <div class="about-imgs rev-l">
+      <!-- 📸 IMAGEN PRINCIPAL: Cambia el src por tu foto del equipo o cocina -->
+      <div class="ab-main">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=85"
+             alt="Nuestra pastelería"
+             onerror="this.parentElement.style.background='linear-gradient(135deg,#FF0080,#8B00FF)';this.style.display='none'">
+      </div>
+      <!-- 📸 IMAGEN SECUNDARIA: Cambia el src por tu foto de pastel o producto -->
+      <div class="ab-sec">
+        <img src="https://images.unsplash.com/photo-1562777717-dc6984f65a63?w=500&q=85"
+             alt="Nuestros pasteles"
+             onerror="this.parentElement.style.background='linear-gradient(135deg,#D946EF,#6B21A8)';this.style.display='none'">
+      </div>
+      <div class="ab-pill">✦ Con Amor desde RD</div>
+    </div>
+
+    <div class="rev-r">
+      <span class="s-tag">Nuestra Historia</span>
+      <h2 class="s-title">Pasión por crear <em>momentos</em> dulces</h2>
+      <p class="s-sub">Somos un equipo apasionado dedicado a transformar tus sueños en pasteles extraordinarios. Cada creación es única, elaborada con los mejores ingredientes y un toque especial de amor y creatividad.</p>
+      <p class="s-sub" style="margin-top:.8rem">Desde pasteles de boda hasta celebraciones especiales, creamos experiencias que quedan grabadas para siempre en tu corazón y en el de tus seres queridos.</p>
+      <div class="about-stats">
+        <div class="s-card"><div class="s-num" data-target="500">0</div><div class="s-lbl">Pasteles Creados</div></div>
+        <div class="s-card"><div class="s-num" data-target="98">0</div><div class="s-lbl">% Clientes Felices</div></div>
+        <div class="s-card"><div class="s-num" data-target="50">0</div><div class="s-lbl">Sabores Únicos</div></div>
+        <div class="s-card"><div class="s-num" data-target="5">0</div><div class="s-lbl">Años de Experiencia</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║              ESPECIALIDADES / MENÚ                  ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<section class="specs" id="especialidades">
+  <div class="specs-head">
+    <div class="rev">
+      <span class="s-tag">Nuestras Creaciones</span>
+      <h2 class="s-title">Sabores que <em>enamoran</em></h2>
+    </div>
+    <a href="#contacto" class="btn-main rev">Ordenar Ahora</a>
+  </div>
+
+  <div class="specs-grid">
+
+    <!-- ── CARTA 1 ── -->
+    <div class="sp-card rev" style="transition-delay:.1s">
+      <div class="sp-img">
+        <!-- 📸 IMAGEN: Pastel de Boda — cambia este src -->
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=85"
+             alt="Pastel de Boda"
+             onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#FCE4EC,#E91E63)'">
+        <span class="sp-badge badge-hot">Popular</span>
+      </div>
+      <div class="sp-body">
+        <h3>Pasteles de Boda</h3>
+        <p>Diseños elegantes y personalizados para el día más especial de tu vida. Rellenos exquisitos y decoraciones únicas.</p>
+        <div class="sp-foot">
+          <div class="sp-tags"><span class="sp-tag">Multicapa</span><span class="sp-tag">Personalizado</span></div>
+          <div class="sp-icon"><svg viewBox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARTA 2 ── -->
+    <div class="sp-card rev" style="transition-delay:.2s">
+      <div class="sp-img">
+        <!-- 📸 IMAGEN: Cheesecake — cambia este src -->
+        <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&q=85"
+             alt="Cheesecake"
+             onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#EDE7F6,#7B1FA2)'">
+      </div>
+      <div class="sp-body">
+        <h3>Cheesecakes Artesanales</h3>
+        <p>Textura cremosa perfecta con bases crujientes y coberturas frescas de frutas de temporada.</p>
+        <div class="sp-foot">
+          <div class="sp-tags"><span class="sp-tag">Sin Horno</span><span class="sp-tag">Frutas Frescas</span></div>
+          <div class="sp-icon"><svg viewBox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARTA 3 ── -->
+    <div class="sp-card rev" style="transition-delay:.3s">
+      <div class="sp-img">
+        <!-- 📸 IMAGEN: Cupcakes — cambia este src -->
+        <img src="https://images.unsplash.com/photo-1519869325930-281384150729?w=600&q=85"
+             alt="Cupcakes"
+             onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#FFF3E0,#FF6F00)'">
+        <span class="sp-badge badge-new">Nuevo</span>
+      </div>
+      <div class="sp-body">
+        <h3>Cupcakes Decorados</h3>
+        <p>Mini obras de arte con sabores irresistibles. Perfectos para eventos, cumpleaños y regalos especiales.</p>
+        <div class="sp-foot">
+          <div class="sp-tags"><span class="sp-tag">Decorado</span><span class="sp-tag">Regalo</span></div>
+          <div class="sp-icon"><svg viewBox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARTA 4 ── -->
+    <div class="sp-card rev" style="transition-delay:.4s">
+      <div class="sp-img">
+        <!-- 📸 IMAGEN: Pastel Temático — cambia este src -->
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=85"
+             alt="Pasteles Temáticos"
+             onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#E8F5E9,#1B5E20)'">
+      </div>
+      <div class="sp-body">
+        <h3>Pasteles Temáticos</h3>
+        <p>¿Tienes una idea especial? Lo hacemos realidad. Desde princesas hasta superhéroes, todo es posible.</p>
+        <div class="sp-foot">
+          <div class="sp-tags"><span class="sp-tag">A Medida</span><span class="sp-tag">Creativo</span></div>
+          <div class="sp-icon"><svg viewBox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARTA 5 ── -->
+    <div class="sp-card rev" style="transition-delay:.5s">
+      <div class="sp-img">
+        <!-- 📸 IMAGEN: Trufas de Chocolate — cambia este src -->
+        <img src="https://images.unsplash.com/photo-1548907040-4d42c035b8af?w=600&q=85"
+             alt="Trufas de Chocolate"
+             onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#3E2723,#BF360C)'">
+      </div>
+      <div class="sp-body">
+        <h3>Trufas de Chocolate</h3>
+        <p>Elaboradas con chocolate belga premium. Ideales como regalo o acompañamiento en eventos especiales.</p>
+        <div class="sp-foot">
+          <div class="sp-tags"><span class="sp-tag">Premium</span><span class="sp-tag">Belga</span></div>
+          <div class="sp-icon"><svg viewBox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARTA 6 ── -->
+    <div class="sp-card rev" style="transition-delay:.6s">
+      <div class="sp-img">
+        <!-- 📸 IMAGEN: Pastel Cumpleaños — cambia este src -->
+        <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=85"
+             alt="Pastel Personalizado"
+             onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#FCE4EC,#C2185B)'">
+      </div>
+      <div class="sp-body">
+        <h3>Pasteles Personalizados</h3>
+        <p>Tu visión hecha realidad. Cuéntanos tu idea y la convertimos en una obra comestible única.</p>
+        <div class="sp-foot">
+          <div class="sp-tags"><span class="sp-tag">100% Único</span><span class="sp-tag">Consulta Gratis</span></div>
+          <div class="sp-icon"><svg viewBox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                    PROCESO                          ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<section class="process">
+  <div style="text-align:center;max-width:560px;margin:0 auto" class="rev">
+    <span class="s-tag">Cómo Funciona</span>
+    <h2 class="s-title">De tu <em>sueño</em> al plato</h2>
+  </div>
+  <div class="process-grid">
+    <div class="p-step rev" style="transition-delay:.1s">
+      <div class="p-num">1</div>
+      <p class="p-ico">💬</p>
+      <h4>Consulta</h4>
+      <p>Contáctanos y cuéntanos tu idea. Discutimos sabores, diseños y presupuesto sin compromiso.</p>
+    </div>
+    <div class="p-step rev" style="transition-delay:.2s">
+      <div class="p-num">2</div>
+      <p class="p-ico">🎨</p>
+      <h4>Diseño</h4>
+      <p>Creamos un boceto personalizado basado en tus gustos y el tema de tu ocasión especial.</p>
+    </div>
+    <div class="p-step rev" style="transition-delay:.3s">
+      <div class="p-num">3</div>
+      <p class="p-ico">👨‍🍳</p>
+      <h4>Elaboración</h4>
+      <p>Nuestros artesanos preparan tu pedido con los mejores ingredientes frescos y naturales.</p>
+    </div>
+    <div class="p-step rev" style="transition-delay:.4s">
+      <div class="p-num">4</div>
+      <p class="p-ico">🎁</p>
+      <h4>Entrega</h4>
+      <p>Recibe tu pastel perfecto, fresco y hermoso, justo a tiempo para tu celebración.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                    GALERÍA                          ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<section class="gallery" id="galeria">
+  <div class="rev" style="max-width:500px">
+    <span class="s-tag">Nuestra Galería</span>
+    <h2 class="s-title">Arte <em>comestible</em></h2>
+  </div>
+  <div class="g-grid">
+
+    <!-- 📸 IMAGEN GALERÍA 1 (grande) — cambia el src -->
+    <div class="g-cell rev">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700&q=85" alt="Pastel artesanal"
+           onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#FF0080,#8B00FF)'">
+      <div class="g-over"><p>Pastel de Celebración</p></div>
+    </div>
+
+    <!-- 📸 IMAGEN GALERÍA 2 — cambia el src -->
+    <div class="g-cell rev" style="transition-delay:.1s">
+      <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&q=85" alt="Cupcakes"
+           onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#D946EF,#6B21A8)'">
+      <div class="g-over"><p>Cupcakes de Vainilla</p></div>
+    </div>
+
+    <!-- 📸 IMAGEN GALERÍA 3 — cambia el src -->
+    <div class="g-cell rev" style="transition-delay:.2s">
+      <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&q=85" alt="Pastelería"
+           onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#FF0080,#FFD700)'">
+      <div class="g-over"><p>Selección Premium</p></div>
+    </div>
+
+    <!-- 📸 IMAGEN GALERÍA 4 (ancha) — cambia el src -->
+    <div class="g-cell rev" style="transition-delay:.3s">
+      <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=700&q=85" alt="Pastel de boda"
+           onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8B00FF,#FF0080)'">
+      <div class="g-over"><p>Pastel de Boda Tres Pisos</p></div>
+    </div>
+
+    <!-- 📸 IMAGEN GALERÍA 5 — cambia el src -->
+    <div class="g-cell rev" style="transition-delay:.4s">
+      <img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?w=500&q=85" alt="Pastel chocolate"
+           onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#4A148C,#D946EF)'">
+      <div class="g-over"><p>Tarta de Chocolate</p></div>
+    </div>
+
+  </div>
+  <div class="g-foot rev">
+    <a href="https://www.instagram.com/" target="_blank" class="ig-cta">
+      <!-- Instagram icon SVG -->
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Ver más en Instagram
+    </a>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                 TESTIMONIOS                         ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<section class="testi">
+  <div class="rev" style="max-width:520px">
+    <span class="s-tag">Testimonios</span>
+    <h2 class="s-title">Lo que dicen nuestros <em>clientes</em></h2>
+    <p class="s-sub">Cada pastel cuenta una historia y cada cliente es parte de nuestra familia.</p>
+  </div>
+  <div class="t-grid">
+    <div class="t-card rev" style="transition-delay:.1s">
+      <div class="t-stars"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+      <p class="t-quote">"El pastel de bodas superó todas mis expectativas. No solo estaba bellísimo, sino que era absolutamente delicioso. ¡Todos mis invitados lo amaron!"</p>
+      <div class="t-author"><div class="t-av">ML</div><div><div class="t-name">María López</div><div class="t-loc">Santo Domingo</div></div></div>
+    </div>
+    <div class="t-card rev" style="transition-delay:.2s">
+      <div class="t-stars"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+      <p class="t-quote">"Pedí cupcakes para el cumpleaños de mi hija y quedaron perfectos. El equipo fue muy atento y entregaron a tiempo. ¡Los recomiendo 100%!"</p>
+      <div class="t-author"><div class="t-av">CR</div><div><div class="t-name">Carlos Rodríguez</div><div class="t-loc">Santiago, RD</div></div></div>
+    </div>
+    <div class="t-card rev" style="transition-delay:.3s">
+      <div class="t-stars"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+      <p class="t-quote">"El cheesecake de frutos rojos es simplemente el mejor que he probado en mi vida. Una experiencia verdaderamente mágica y única."</p>
+      <div class="t-author"><div class="t-av">AP</div><div><div class="t-name">Ana Pérez</div><div class="t-loc">La Romana, RD</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                   CONTACTO                          ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<section class="contact" id="contacto">
+  <div class="c-grid">
+    <div class="rev-l">
+      <span class="s-tag">Contáctanos</span>
+      <h2 class="s-title">Hagamos algo <em>especial</em> juntos</h2>
+      <p class="s-sub" style="margin-top:1rem">Estamos listos para hacer realidad tu sueño dulce. Escríbenos hoy.</p>
+
+      <div class="c-items">
+        <!-- Icono teléfono -->
+        <div class="c-item">
+          <div class="c-ico">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div>
+            <div class="c-lbl">Teléfono / WhatsApp</div>
+            <a href="tel:+18295421516" class="c-val">+1 (829) 542-1516</a>
+          </div>
+        </div>
+        <!-- Icono email -->
+        <div class="c-item">
+          <div class="c-ico">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <div class="c-lbl">Correo Principal</div>
+            <a href="mailto:Cakeproject01@gmail.com" class="c-val">Cakeproject01@gmail.com</a>
+          </div>
+        </div>
+        <!-- Icono email 2 -->
+        <div class="c-item">
+          <div class="c-ico">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <div class="c-lbl">Correo Secundario</div>
+            <a href="mailto:Rafaelbeatodiaz@gmail.com" class="c-val">Rafaelbeatodiaz@gmail.com</a>
+          </div>
+        </div>
+        <!-- Icono ubicación -->
+        <div class="c-item">
+          <div class="c-ico">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <div class="c-lbl">Ubicación</div>
+            <a href="https://maps.google.com/?q=Cake+Project+y+Mas+Santo+Domingo" target="_blank" class="c-val">Ver en Google Maps</a>
+          </div>
+        </div>
+        <!-- Icono Instagram -->
+        <div class="c-item">
+          <div class="c-ico">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </div>
+          <div>
+            <div class="c-lbl">Instagram</div>
+            <a href="https://www.instagram.com/" target="_blank" class="c-val">Síguenos en Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="c-form rev-r">
+      <h3>Haz tu Pedido</h3>
+      <p class="sub">Completa el formulario y te contactamos en menos de 24h.</p>
+
+      <div id="theForm">
+        <div class="f-row">
+          <div class="fg"><label>Nombre</label><input type="text" id="fn" placeholder="Tu nombre completo"></div>
+          <div class="fg"><label>Teléfono</label><input type="tel" id="fp" placeholder="+1 (809) 000-0000"></div>
+        </div>
+        <div class="fg"><label>Correo Electrónico</label><input type="email" id="fe" placeholder="correo@email.com"></div>
+        <div class="fg">
+          <label>Tipo de Pedido</label>
+          <select id="ft">
+            <option value="">Selecciona una opción…</option>
+            <option>Pastel de Boda</option>
+            <option>Pastel de Cumpleaños</option>
+            <option>Cupcakes Decorados</option>
+            <option>Cheesecake Artesanal</option>
+            <option>Pastel Temático</option>
+            <option>Trufas de Chocolate</option>
+            <option>Personalizado / Otro</option>
+          </select>
+        </div>
+        <div class="fg"><label>Fecha del Evento</label><input type="date" id="fd"></div>
+        <div class="fg"><label>Detalles del Pedido</label><textarea id="fm" placeholder="Cuéntanos tu idea, sabores, colores, número de porciones…"></textarea></div>
+        <button class="btn-send" onclick="sendOrder()">
+          Enviar Pedido
+          <svg style="width:18px;height:18px;fill:#fff;vertical-align:middle;margin-left:.4rem" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+
+      <div class="f-success" id="fs">
+        <div class="big">🎂</div>
+        <p>¡Pedido Recibido!</p>
+        <small>Nos comunicaremos contigo en las próximas 24 horas. ¡Gracias por confiar en nosotros!</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-wrap">
+  <iframe src="https://maps.google.com/maps?q=Santo+Domingo+Republica+Dominicana&output=embed" loading="lazy" allowfullscreen title="Ubicación"></iframe>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                    FOOTER                           ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <span class="ft-logo">✦ Cake Project y Más</span>
+      <p class="ft-about">Creamos momentos dulces y memorables con pasteles artesanales únicos, elaborados con amor y los mejores ingredientes en República Dominicana.</p>
+      <div class="ft-socials">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/" target="_blank" class="ft-soc" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <!-- WhatsApp -->
+        <a href="https://wa.me/18295421516" target="_blank" class="ft-soc" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <!-- Email -->
+        <a href="mailto:Cakeproject01@gmail.com" class="ft-soc" title="Email">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+        <!-- Maps -->
+        <a href="https://maps.google.com/?q=Cake+Project+y+Mas" target="_blank" class="ft-soc" title="Ubicación">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Especialidades</h4>
+      <ul>
+        <li><a href="#especialidades">Pasteles de Boda</a></li>
+        <li><a href="#especialidades">Cheesecakes</a></li>
+        <li><a href="#especialidades">Cupcakes</a></li>
+        <li><a href="#especialidades">Pasteles Temáticos</a></li>
+        <li><a href="#especialidades">Trufas Premium</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="tel:+18295421516">+1 (829) 542-1516</a></li>
+        <li><a href="mailto:Cakeproject01@gmail.com">Cakeproject01@gmail.com</a></li>
+        <li><a href="mailto:Rafaelbeatodiaz@gmail.com">Rafaelbeatodiaz@gmail.com</a></li>
+        <li><a href="https://maps.google.com/?q=Cake+Project+y+Mas" target="_blank">Nuestra Ubicación</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2025 Cake Project y Más · Hecho con ❤️ en República Dominicana</span>
+    <span>Todos los derechos reservados</span>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════ SCRIPTS ═══ -->
+<script>
+// LOADER
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('out'),1700))
+
+// CURSOR
+const dot=document.getElementById('dot'),ring=document.getElementById('ring')
+let mx=0,my=0,rx=0,ry=0
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'})
+;(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})()
+document.querySelectorAll('a,button,.sp-card,.g-cell,.s-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{dot.style.width='18px';dot.style.height='18px';ring.style.width='54px';ring.style.height='54px';ring.style.borderColor='var(--purple)'})
+  el.addEventListener('mouseleave',()=>{dot.style.width='8px';dot.style.height='8px';ring.style.width='32px';ring.style.height='32px';ring.style.borderColor='var(--fuchsia)'})
+})
+
+// NAV SCROLL
+const nav=document.getElementById('nav')
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60))
+
+// HAMBURGER
+const hbBtn=document.getElementById('hb'),nl=document.getElementById('nl')
+hbBtn.addEventListener('click',()=>nl.classList.toggle('open'))
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')))
+
+// HERO PARALLAX
+const heroBg=document.getElementById('heroBg')
+window.addEventListener('scroll',()=>{heroBg.style.transform=`translateY(${scrollY*.3}px)`})
+
+// REVEAL ON SCROLL
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.12})
+document.querySelectorAll('.rev,.rev-l,.rev-r').forEach(el=>obs.observe(el))
+
+// COUNTERS
+const cObs=new IntersectionObserver(e=>{
+  e.forEach(x=>{
+    if(!x.isIntersecting)return
+    const el=x.target,target=+el.dataset.target
+    let v=0,dur=1400,step=target/dur*16
+    const t=setInterval(()=>{v+=step;if(v>=target){v=target;clearInterval(t)}el.textContent=Math.floor(v)+(target>=90?'%':'+')},16)
+    cObs.unobserve(el)
+  })
+},{threshold:.5})
+document.querySelectorAll('[data-target]').forEach(el=>cObs.observe(el))
+
+// FORM
+function sendOrder(){
+  const n=document.getElementById('fn'),e=document.getElementById('fe'),t=document.getElementById('ft')
+  let ok=true
+  ;[n,e,t].forEach(el=>{
+    if(!el.value){el.style.borderColor='var(--fuchsia)';ok=false}
+    else el.style.borderColor=''
+  })
+  if(!ok)return
+  document.getElementById('theForm').style.display='none'
+  document.getElementById('fs').style.display='block'
+  confetti()
+}
+
+// CONFETTI
+function confetti(){
+  const cols=['#FF0080','#8B00FF','#D946EF','#FFCC00','#FF80BF']
+  for(let i=0;i<60;i++){
+    const d=document.createElement('div')
+    d.className='cp'
+    const w=5+Math.random()*9,isCirc=Math.random()>.5
+    d.style.cssText=`width:${w}px;height:${w}px;background:${cols[i%cols.length]};left:${15+Math.random()*70}%;top:${25+Math.random()*35}%;border-radius:${isCirc?'50%':'2px'}`
+    document.body.appendChild(d)
+    const ang=Math.random()*Math.PI*2,dist=90+Math.random()*200,dur=500+Math.random()*900
+    d.animate([{opacity:1,transform:'translate(0,0) rotate(0deg)'},{opacity:0,transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist-120}px) rotate(${Math.random()*540}deg)`}],{duration:dur,easing:'cubic-bezier(.15,.5,.55,1)',fill:'forwards'})
+    setTimeout(()=>d.remove(),dur+50)
+  }
+}
+</script>
+</body>
+</html>
